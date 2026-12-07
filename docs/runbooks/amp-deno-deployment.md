@@ -31,6 +31,17 @@ Pushing to `rewrite/node-ts` does not deploy by itself.
 - Config: previous `.env` copies are beside it (`.env.bak-pre-deploytoken`, `.env.bak-pre-production`).
 - Back to the Python bot: stop Aedile01 (`ampinstmgr -q Aedile01`), start Abot01 (`ampinstmgr -s Abot01`). Python re-registers its own commands at startup.
 
+## Verify
+
+After an update, restart or rollback:
+
+1. The instance log shows `is now running` and `Synced <n> commands:` with no `to guild`.
+2. `/help` shows the expected Version line (it comes from `data/version.json`, for example `0.8.68 (Up to date with foxhole U68)`).
+3. `/kill` with a known weapon and target (for example 40mm against a Border base) answers with a hit count rather than an error.
+4. After a data or command change, spot-check one affected query (for example `/bunker_kill` with a small radar, or a weapon that fires several projectiles) and refresh the Discord client (Ctrl+R) if the command list looks stale.
+
+Success means all four pass; if any fails, follow Roll back.
+
 ## Known gaps
 
 - No health endpoint or watchdog: a bot whose process is alive but whose gateway is stuck is not detected. Crash restart relies on AMP's auto-retry. See [service operations](service-operations.md) and issue #26.
