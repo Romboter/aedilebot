@@ -64,6 +64,20 @@ export interface DamageCalculatorArgs {
   bunkerSpec?: BunkerSpec;
 }
 
+/** " (21 volleys of 3)" for weapons that fire several projectiles per trigger pull, else "".
+ * `hits` is what the calculators return: a number, "N to M", or the per-tier multitier string.
+ * The hit maths stays per projectile (each is mitigated separately); this only adds the trigger-pull count. */
+export function volleyNote(weapon: WeaponEntry, hits: string | number): string {
+  const perShot = Math.trunc(parseFloat(weapon["Projectiles Per Shot"] || "1"));
+  if (!(perShot > 1)) {
+    return "";
+  }
+  // every hit count in the string, but not the "1" in "(Tier 1)"
+  let volleys = String(hits).replace(/(?<!Tier )\b\d+\b/g, (m) => String(Math.ceil(parseInt(m, 10) / perShot)));
+  volleys = volleys.replace(/\b(\d+) to \1\b/g, "$1"); // "5 to 5" -> "5"
+  return ` (${volleys} ${volleys === "1" ? "volley" : "volleys"} of ${perShot})`;
+}
+
 export class DamageCalculator {
   private readonly data: DataSnapshot;
 
@@ -213,7 +227,10 @@ export class DamageCalculator {
     if (target !== "meta" && target["Disable Level"] !== undefined) {
       return this.health! * (1.005 - parseFloat(target["Disable Level"]));
     }
-    throw new InvalidTypeError(this.targetName);
+    throw new InvalidTypeError(
+      this.targetName,
+      `no disable threshold found for ${this.targetName} during disable calculation. Please contact the developers.`,
+    );
   }
 
   // Considers low-roll possibility (impact-fuse weapons) and shelter bonus:
@@ -262,7 +279,7 @@ export class DamageCalculator {
 
   getKillCalculation(): string {
     const hitsToKill = this.hitsToKillForTargetType();
-    let retStr = `It takes ${hitsToKill} ${this.weaponName} to kill a ${this.displayName()}`;
+    let retStr = `It takes ${hitsToKill} ${this.weaponName}${volleyNote(this.weapon, hitsToKill)} to kill a ${this.displayName()}`;
     if (this.target === "meta") {
       retStr += this.bunkerString!;
     }
@@ -282,7 +299,7 @@ export class DamageCalculator {
 
     const hitsToKill = this.hitsToKillForTargetType();
     let retStr =
-      `It takes ${hitsToKill} ${this.weaponName2} to kill a ${this.displayName()} after ` +
+      `It takes ${hitsToKill} ${this.weaponName2}${volleyNote(this.weapon, hitsToKill)} to kill a ${this.displayName()} after ` +
       `${this.weapon1Hits} ${this.weaponName} hits.`;
     if (this.target === "meta") {
       retStr += this.bunkerString!;
@@ -300,6 +317,6 @@ export class DamageCalculator {
       const maxHits = calculateHitsToReachHealth(this.getDisableHealth(), finalDamage * 0.95);
       minHitsToDisable = minHitsToDisable < maxHits ? `${minHitsToDisable} to ${maxHits}` : minHitsToDisable;
     }
-    return `It takes ${minHitsToDisable} ${this.weaponName} to disable a ${this.targetName}`;
+    return `It takes ${minHitsToDisable} ${this.weaponName}${volleyNote(this.weapon, minHitsToDisable)} to disable a ${this.targetName}`;
   }
 }

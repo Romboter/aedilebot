@@ -7,13 +7,7 @@ const TIER_WORDS: Record<string, number> = {
   t1: 1,
   t2: 2,
   t3: 3,
-  // These multi-word keys can never match: `words` below is whitespace-
-  // tokenized before lookup, so a key containing a space can never equal a
-  // single token. Only t1/t2/t3/concrete actually work. Preserved as-is —
-  // this is pre-existing Python behavior, not something to silently fix.
-  "tier 1": 1,
-  "tier 2": 2,
-  "tier 3": 3,
+  // "tier 3" / "tier3" are rewritten to "t3" before tokenizing (see parseBunkerSpec).
   concrete: 3,
 };
 
@@ -58,9 +52,14 @@ const MOD_WORDS: Record<string, string> = {
   uf: "fortress",
   fort: "fortress",
   underground: "fortress",
-  radar: "radar",
-  aerial: "radar",
-  array: "radar",
+  // plain "radar" means the large one; small-radar phrases become "radarsmall" before tokenizing
+  radar: "radar(large)",
+  radarlarge: "radar(large)",
+  radarsmall: "radar(small)",
+  aerial: "radar(large)",
+  array: "radar(large)",
+  isg: "isg",
+  overwatch: "isg",
   red: "red",
   green: "green",
 };
@@ -73,8 +72,15 @@ export function parseBunkerSpec(input: string): BunkerSpec | null {
     args[key] = (args[key] ?? 0) + amount;
   };
 
-  let words = input
+  const text = input
     .toLowerCase()
+    // "tier 3" / "tier3" -> "t3", so the tier is one word and its digit isn't read as a mod count
+    .replace(/\btier\s*([123])\b/g, " t$1 ")
+    // two-word radar names -> one token, keeping any count in front ("2 small radars" -> "2 radarsmall")
+    .replace(/\bradars?\s*\(\s*(small|large)\s*\)/g, " radar$1 ")
+    .replace(/\bsmall\s+radars?\b|\bradars?\s+(?:garis?|garrisons?)\b/g, " radarsmall ")
+    .replace(/\blarge\s+radars?\b/g, " radarlarge ");
+  let words = text
     .replaceAll(",", " ")
     .replaceAll(";", " ")
     .replaceAll("hr", "hour")

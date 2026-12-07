@@ -127,17 +127,40 @@ export function generalDehuskHandler(ctx: CalculatorContext, weaponFuzzyName: st
   return new DamageCalculator(ctx.data, weaponName, targetName, args).getKillCalculation();
 }
 
+/** Throws BunkerSpecParseError if a piece is used at a tier where it doesn't exist (health 0 there). */
+export function checkBunkerSpecTiers(spec: BunkerSpec, bunkerStats: DataSnapshot["bunkerStats"]): void {
+  const missing = Object.keys(spec).filter(
+    (mod) => spec[mod] && bunkerStats[mod] !== undefined && parseFloat(bunkerStats[mod]!.health[spec.tier - 1]!) === 0,
+  );
+  if (missing.length === 0) {
+    return;
+  }
+  const lines = missing.map((mod) => {
+    const tiers = bunkerStats[mod]!.health.flatMap((h, i) => (parseFloat(h) !== 0 ? [`T${i + 1}`] : []));
+    return `\`${mod}\` only exists at ${tiers.join("/")}`;
+  });
+  const radarHint = missing.includes("radar(large)")
+    ? ' (Plain "radar" means the large radar; say "small radar" for the radar garrison.)'
+    : "";
+  throw new BunkerSpecParseError(
+    JSON.stringify(spec),
+    `Invalid bunker specification for a tier ${spec.tier} bunker: ${lines.join("; ")}.${radarHint}`,
+  );
+}
+
 export function generalBunkerKillHandler(ctx: CalculatorContext, weaponFuzzyName: string, targetFuzzyText: string): string {
   const weaponName = resolveWeaponName(ctx, weaponFuzzyName);
   const bunkerSpec = parseBunkerSpec(targetFuzzyText);
   if (bunkerSpec === null) {
     throw new BunkerSpecParseError(targetFuzzyText);
   }
+  checkBunkerSpecTiers(bunkerSpec, ctx.data.bunkerStats);
   return new DamageCalculator(ctx.data, weaponName, "meta", { bunkerSpec }).getKillCalculation();
 }
 
 export function commandBunkerKillHandler(ctx: CalculatorContext, weaponFuzzyName: string, bunkerSpec: BunkerSpec): string {
   const weaponName = resolveWeaponName(ctx, weaponFuzzyName);
+  checkBunkerSpecTiers(bunkerSpec, ctx.data.bunkerStats);
   return new DamageCalculator(ctx.data, weaponName, "meta", { bunkerSpec }).getKillCalculation();
 }
 

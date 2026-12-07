@@ -102,6 +102,8 @@ export interface WeaponEntry {
   /** "TRUE" when the game's damage-type class has bAffectedByShelterBonus; absent on hand-entered rows. */
   ShelterBonus?: string;
   "Additional Names"?: string;
+  /** Projectiles fired per trigger pull; absent or "1" for single-shot weapons. */
+  "Projectiles Per Shot"?: string;
 }
 
 /** Union of everything alias-indexable — mirrors parse.py's `all = weapons | targets`. */
