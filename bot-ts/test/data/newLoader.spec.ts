@@ -9,12 +9,33 @@ const generated = loadNewSnapshot(defaultDataDir());
 
 // Differences between the old hand sheet and the generated data are expected where the game export beats the sheet
 // (docs/data-parity-scope.md); these tests pin that the generated snapshot is structurally the same and report the rest.
+// Targets and weapons added by upstream's U67/U68 sheet updates that the generated layout (extracted from the U66 game files) does not
+// have yet; they disappear from this list when the extractor is re-run on the current game build.
+const NOT_YET_EXTRACTED = new Set([
+  "Tümmler by VAC (Liquid Ship)", "Tulka S2 Wyvern", "Daimon eO-1 “Siren”", "Lance-50 “Lampades” (AA BT)",
+  "Flood Veilcleave Mk. X (AA BT)", "BMS - Stone Camel", "Type F - “Abyss Trawler” (Sonar Boat)",
+  "Rinnspeir Reefward Patrol Boat (Sonar Boat)", "Kb-12 “Oracle” (Intel Bike)", "Faden & Co. Augur Relay Bike (Intel Bike)",
+  "AF-e “Palaemon” (Light Submarine)", "Hodari (Light Submarine)", "Tulka S2 Wyvern Engine", "Tulka S2 Wyvern Fuselage",
+  "Tulka S2 Wyvern Tail", "Tulka S2 Wyvern Wing", "Daimon eO-1 “Siren” Engine", "Daimon eO-1 “Siren” Fuselage",
+  "Daimon eO-1 “Siren” Tail", "Daimon eO-1 “Siren” Wing",
+  // weapons
+  "A51 Venti \"Daedalus\" 20mm (-34% LV)", "Luminary Mk. IV Herald 20mm (-34% LV)", "M925 Austringer Man-O-War Torpedo (-30% LV)",
+  "Aircraft Quillback Torpedo (-34% LV)", "Aircraft Hullbreaker Mine (-34% LV)", "85K-a “Spatha” ammo (+20% HV)", "Bolt of Zeus",
+  "White Arrow", "White Ember Bomblet", "Cloud Tooth Rocket", "921 Ogre Rocket", "Model-8 “Kappa”", "T1 ISG Garrison Shell",
+  "T2 ISG Garrison Shell", "T3 ISG Garrison Shell", "Daimon eO-1 “Siren” Torpedo (-30% LV)", "AF-e “Palaemon” Torpedo", "Hodari Torpedo",
+  "Lance-50 “Lampades” Ogre Rocket", "Flood Veilcleave Mk. X Ogre Rocket", "Type F - “Abyss Trawler” Kappa", "Rinnspeir Reefward Kappa",
+]);
+
+// Upstream U68 appends the velocity modifier to some weapon names ("Blakerow 871 ammo (-11.2% LV)"); the extractor does not.
+const stripVelocity = (name: string): string => name.replace(/ \([+-][\d.]+% [HL]V\)$/, "");
+const generatedWeapon = (name: string) => generated.weapons[name] ?? generated.weapons[stripVelocity(name)];
+
 describe("generated data layout parity", () => {
   it("has every legacy target and weapon key, with the same ObjectType", () => {
-    const missing = Object.keys(legacy.targets).filter((k) => generated.targets[k] === undefined);
+    const missing = Object.keys(legacy.targets).filter((k) => generated.targets[k] === undefined && !NOT_YET_EXTRACTED.has(k));
     expect(missing).toEqual([]);
-    expect(Object.keys(legacy.weapons).filter((k) => generated.weapons[k] === undefined)).toEqual([]);
-    const typeDiff = Object.entries(legacy.targets).filter(([k, v]) => generated.targets[k]!.ObjectType !== v.ObjectType);
+    expect(Object.keys(legacy.weapons).filter((k) => generatedWeapon(k) === undefined && !NOT_YET_EXTRACTED.has(k))).toEqual([]);
+    const typeDiff = Object.entries(legacy.targets).filter(([k, v]) => !NOT_YET_EXTRACTED.has(k) && generated.targets[k]!.ObjectType !== v.ObjectType);
     expect(typeDiff.map(([k]) => k)).toEqual([]);
   });
 
@@ -22,6 +43,7 @@ describe("generated data layout parity", () => {
     const diffs: Record<string, string[]> = {};
     for (const [k, v] of Object.entries(legacy.targets)) {
       const g = generated.targets[k] as unknown as Record<string, string>;
+      if (g === undefined) continue;
       for (const f of ["Health", "Mitigation Type", "RepairCost", "Repair Cost", "DecayStartHours", "DecayDurationHours", "Disable Level", "Armour Health", "Slots"]) {
         const a = (v as unknown as Record<string, string>)[f];
         if (a === undefined || a === "" || g[f] === undefined) continue;
@@ -30,7 +52,8 @@ describe("generated data layout parity", () => {
       }
     }
     for (const w of Object.keys(legacy.weapons)) {
-      const a = legacy.weapons[w]!, g = generated.weapons[w]!;
+      const a = legacy.weapons[w]!, g = generatedWeapon(w);
+      if (g === undefined) continue;
       for (const f of ["Damage", "DamageType"] as const) {
         if (a[f] !== g[f] && !(f === "Damage" && Math.abs(parseFloat(a[f]) - parseFloat(g[f])) < 1e-3 * parseFloat(a[f]))) (diffs[`weapon ${f}`] ??= []).push(`${w}: ${a[f]} -> ${g[f]}`);
       }
@@ -38,10 +61,10 @@ describe("generated data layout parity", () => {
     console.log(Object.fromEntries(Object.entries(diffs).map(([f, d]) => [f, `${d.length}: ${d.slice(0, 6).join(" | ")}`])));
     // the documented sheet errors (docs/data-parity-scope.md); a new difference here is a regression or new sheet error
     expect(Object.fromEntries(Object.entries(diffs).map(([f, d]) => [f, d.length]))).toEqual({
-      "Disable Level": 1, Health: 6, DecayStartHours: 45, DecayDurationHours: 43, RepairCost: 12, "Repair Cost": 1,
-      // 6 game-data differences plus 6 native-class armour types corrected from the wiki structures table
-      // (Keep, Emplacement House, three bridges, Barbed Wire Fence); the game files do not hold these values
-      "Mitigation Type": 12, Slots: 6, "weapon Damage": 2,
+      // The sheet is now U68 and the extraction is U66, so most remaining differences are patch drift (docs/data-parity-scope.md);
+      // plus native-class armour types corrected from the wiki structures table (the game files do not hold these values).
+      "Armour Health": 1, "Disable Level": 1, Health: 7, DecayStartHours: 4, DecayDurationHours: 4, RepairCost: 7,
+      "Mitigation Type": 10, "weapon Damage": 1,
     });
   });
 

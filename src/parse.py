@@ -1,6 +1,7 @@
 import json
 import os
 import csv
+import re
 from collections import defaultdict
 import utils
 
@@ -60,7 +61,7 @@ def get_all_names(dictionary, field_name="Additional Names"):
         additional_names.append(key) if key not in additional_names else None # add key to list of alias if not already
 
         for name in additional_names:
-            name = utils.normalize(utils.move_string_to_rear(name))
+            name = utils.normalize_alias(name)
             if name == "":
                 continue
             if name in names_dictionary:
@@ -77,8 +78,10 @@ def get_husk_names(names_dictionary):
     husk_names_dict = {}
     for key, value in names_dictionary.items():
         if "husk" in key.lower():
-            husk_names_dict[key] = value
-            husk_names_dict[key.replace("husk", "")] = value
+            husk_names_dict[utils.normalize_alias(key)] = value
+            husk_alias = utils.normalize_alias(key.replace("husk", ""))
+            if husk_alias:
+                husk_names_dict[husk_alias] = value
     return husk_names_dict
 
 
@@ -94,7 +97,7 @@ def get_vehicle_names(dictionary, field_name="Additional Names"):
             additional_names.extend(value[field_name].split(";"))
 
         for name in additional_names:
-            name = utils.normalize(utils.move_string_to_rear(name))
+            name = utils.normalize_alias(name)
             if name == "" or name in names_dictionary:
                 continue
             names_dictionary[name] = key
@@ -107,10 +110,7 @@ def get_bunker_spec(string):
     tier_words = {
         "t1": 1,
         "t2": 2,
-        "t3": 3,
-        "tier 1": 1,
-        "tier 2": 2,
-        "tier 3": 3,
+        "t3": 3,  # "tier 3" / "tier3" are turned into "t3" below, before splitting into words
         "concrete": 3,
     }
     mod_words = {
@@ -155,14 +155,26 @@ def get_bunker_spec(string):
         "uf": "fortress",
         "fort": "fortress",
         "underground": "fortress",
-        "radar": "radar",
-        "aerial": "radar",
-        "array": "radar",
+        # plain "radar" means the large one; small-radar phrases become "radarsmall" below
+        "radar": "radar(large)",
+        "radarlarge": "radar(large)",
+        "radarsmall": "radar(small)",
+        "aerial": "radar(large)",
+        "array": "radar(large)",
+        "isg": "isg",
+        "overwatch": "isg",
         "red": "red",
         "green": "green",
     }
+    string = string.lower()
+    # "tier 3" / "tier3" -> "t3", so the tier is one word and its digit isn't read as a mod count
+    string = re.sub(r"\btier\s*([123])\b", r" t\1 ", string)
+    # two-word radar names -> one token, keeping any count in front ("2 small radars" -> "2 radarsmall")
+    string = re.sub(r"\bradars?\s*\(\s*(small|large)\s*\)", r" radar\1 ", string)
+    string = re.sub(r"\bsmall\s+radars?\b|\bradars?\s+(?:garis?|garrisons?)\b", " radarsmall ", string)
+    string = re.sub(r"\blarge\s+radars?\b", " radarlarge ", string)
     words = (
-        string.lower()
+        string
         .replace(",", " ")
         .replace(";", " ")
         .replace("hr", "hour")
@@ -249,6 +261,7 @@ damages = load_json_to_dict(os.path.join("data", "Damage.json"))
 weapons = load_json_to_dict(os.path.join("data", "Weapons.json"))
 all = weapons | targets
 bunker_stats = load_json_to_dict(os.path.join("data", "Bunker_piece.json"))
+version_info = load_json_to_dict(os.path.join("data", "version.json"))
 
 
 targets_dictionary = get_all_names(targets)

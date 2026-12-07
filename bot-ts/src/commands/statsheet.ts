@@ -23,12 +23,8 @@ function buildEmbed(data: Array<string | number>): EmbedBuilder {
     embed.addFields(
       { name: "Raw Health", value: String(data[2]), inline: true },
       { name: "Mitigation Type", value: String(data[3]), inline: true },
-      // Preserved bug from bot.py: labeled "Repair Cost" but reads data[5],
-      // which is actually DecayStartHours in statsheet_handler's tuple
-      // (RepairCost is data[4]) — the commented-out Decay Start/Time to
-      // Decay fields in the Python original suggest the indices drifted
-      // when those were disabled. Not fixed here; matches live behavior.
-      { name: "Repair Cost", value: String(data[5]), inline: true },
+      // Upstream fixed bot.py reading data[5] (DecayStartHours) here; RepairCost is data[4].
+      { name: "Repair Cost", value: String(data[4]), inline: true },
     );
   } else if (objectType === "Vehicles" || objectType === "Tripods" || objectType === "Emplacements" || objectType === "Aircraft_Parts") {
     embed.addFields(

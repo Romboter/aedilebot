@@ -20,7 +20,9 @@ const MODIFICATION_OPTIONS: Array<[name: string, description: string]> = [
   ["sc", "storm cannon number (Optional)"],
   ["ws", "weather station number (Optional)"],
   ["fortress", "underground fortress number (Optional)"],
-  ["radar", "radar array number (Optional)"],
+  ["radar_small", "small radar garrison number (Optional)"],
+  ["radar_large", "large radar (aerial interceptor array) number (Optional)"],
+  ["isg", "ISG overwatch garrison number (Optional)"],
 ];
 
 const builder = new SlashCommandBuilder()
@@ -69,7 +71,9 @@ export const bunkerKill: SlashCommand = {
       sc: interaction.options.getInteger("sc") ?? 0,
       ws: interaction.options.getInteger("ws") ?? 0,
       fortress: interaction.options.getInteger("fortress") ?? 0,
-      radar: interaction.options.getInteger("radar") ?? 0,
+      "radar(small)": interaction.options.getInteger("radar_small") ?? 0,
+      "radar(large)": interaction.options.getInteger("radar_large") ?? 0,
+      isg: interaction.options.getInteger("isg") ?? 0,
       wet: interaction.options.getInteger("wet") ?? 24,
     };
     await interaction.reply(

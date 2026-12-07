@@ -10,7 +10,7 @@ describe("September Python-main reconciliation", () => {
   it("includes the new T2/T3 anti-tank and rifle garrison ammunition", () => {
     expect(snapshot.weapons["T2 ATG Shell"]?.["Dev Name"]).toBe("ATGT2Ammo");
     expect(snapshot.weapons["T3 ATG Shell"]?.["Dev Name"]).toBe("ATGT3Ammo");
-    expect(snapshot.weapons["Rifle Garrison ammo"]?.Damage).toBe("50.0");
+    expect(snapshot.weapons["Rifle Garrison ammo"]?.Damage).toBe("50");
   });
 
   it("routes the unqualified atg and rg aliases to the new weapons", () => {

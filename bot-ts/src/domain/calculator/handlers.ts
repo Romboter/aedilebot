@@ -53,7 +53,7 @@ export function buildCalculatorContext(data: DataSnapshot, fuzzy: FuzzyApi = def
 }
 
 function resolveWeaponName(ctx: CalculatorContext, weaponFuzzyName: string): string {
-  return ctx.weaponsDictionary.get(weaponFuzzyName) ?? ctx.fuzzy.fuzzyMatchWeaponName(weaponFuzzyName, ctx.weaponsDictionary);
+  return ctx.weaponsDictionary.get(weaponFuzzyName) ?? ctx.fuzzy.fuzzyMatchWeaponName(weaponFuzzyName, ctx.weaponsDictionary, ctx.data.weapons);
 }
 
 /** Direct-hit-or-fuzzy resolution shared by kill/dehusk/custom_kill against an
@@ -70,7 +70,7 @@ function resolveTargetName(
     const args = isLocationName(targetFuzzyName, ctx.locationNameIndex) ? { locationName: targetFuzzyName } : undefined;
     return { targetName: direct, args };
   }
-  const result = ctx.fuzzy.fuzzyMatchTargetName(targetFuzzyName, targetsDictionary, ctx.locationNameIndex, isDefaultDictionary);
+  const result = ctx.fuzzy.fuzzyMatchTargetName(targetFuzzyName, targetsDictionary, ctx.locationNameIndex, isDefaultDictionary, ctx.data.targets);
   return { targetName: result.canonical, args: result.tokens };
 }
 
@@ -127,17 +127,40 @@ export function generalDehuskHandler(ctx: CalculatorContext, weaponFuzzyName: st
   return new DamageCalculator(ctx.data, weaponName, targetName, args).getKillCalculation();
 }
 
+/** Throws BunkerSpecParseError if a piece is used at a tier where it doesn't exist (health 0 there). */
+export function checkBunkerSpecTiers(spec: BunkerSpec, bunkerStats: DataSnapshot["bunkerStats"]): void {
+  const missing = Object.keys(spec).filter(
+    (mod) => spec[mod] && bunkerStats[mod] !== undefined && parseFloat(bunkerStats[mod]!.health[spec.tier - 1]!) === 0,
+  );
+  if (missing.length === 0) {
+    return;
+  }
+  const lines = missing.map((mod) => {
+    const tiers = bunkerStats[mod]!.health.flatMap((h, i) => (parseFloat(h) !== 0 ? [`T${i + 1}`] : []));
+    return `\`${mod}\` only exists at ${tiers.join("/")}`;
+  });
+  const radarHint = missing.includes("radar(large)")
+    ? ' (Plain "radar" means the large radar; say "small radar" for the radar garrison.)'
+    : "";
+  throw new BunkerSpecParseError(
+    JSON.stringify(spec),
+    `Invalid bunker specification for a tier ${spec.tier} bunker: ${lines.join("; ")}.${radarHint}`,
+  );
+}
+
 export function generalBunkerKillHandler(ctx: CalculatorContext, weaponFuzzyName: string, targetFuzzyText: string): string {
   const weaponName = resolveWeaponName(ctx, weaponFuzzyName);
   const bunkerSpec = parseBunkerSpec(targetFuzzyText);
   if (bunkerSpec === null) {
     throw new BunkerSpecParseError(targetFuzzyText);
   }
+  checkBunkerSpecTiers(bunkerSpec, ctx.data.bunkerStats);
   return new DamageCalculator(ctx.data, weaponName, "meta", { bunkerSpec }).getKillCalculation();
 }
 
 export function commandBunkerKillHandler(ctx: CalculatorContext, weaponFuzzyName: string, bunkerSpec: BunkerSpec): string {
   const weaponName = resolveWeaponName(ctx, weaponFuzzyName);
+  checkBunkerSpecTiers(bunkerSpec, ctx.data.bunkerStats);
   return new DamageCalculator(ctx.data, weaponName, "meta", { bunkerSpec }).getKillCalculation();
 }
 
@@ -156,11 +179,11 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
     const entity = ctx.fuzzy.fuzzyMatchAny(entityName, ctx.allDictionary, ctx.data.all);
 
     if (entity.type === "Weapons") {
-      const weapon = ctx.data.weapons[ctx.fuzzy.fuzzyMatchWeaponName(entityName, ctx.weaponsDictionary)]!;
+      const weapon = ctx.data.weapons[ctx.fuzzy.fuzzyMatchWeaponName(entityName, ctx.weaponsDictionary, ctx.data.weapons)]!;
       return [weapon.ObjectType, weapon.Name, weapon.Damage, weapon.DamageType];
     }
 
-    const target = ctx.data.targets[ctx.fuzzy.fuzzyMatchTargetName(entityName, ctx.targetsDictionary, ctx.locationNameIndex, true).canonical]!;
+    const target = ctx.data.targets[ctx.fuzzy.fuzzyMatchTargetName(entityName, ctx.targetsDictionary, ctx.locationNameIndex, true, ctx.data.targets).canonical]!;
 
     if (target.ObjectType === "Structures") {
       return [
@@ -168,9 +191,9 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
         target.Name,
         target.Health,
         target["Mitigation Type"],
-        target.RepairCost,
-        target.DecayStartHours,
-        target.DecayDurationHours,
+        target.RepairCost ?? "",
+        target.DecayStartHours ?? "",
+        target.DecayDurationHours ?? "",
       ];
     }
 
@@ -184,15 +207,9 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
       const minPen = pct(minPenRaw);
       const maxPenRaw = target["Max Base Penetration Chance"];
       const maxPen = pct(maxPenRaw);
-      // "Armour Health" and "Reload time..." are read without a guard in the
-      // Python original (a missing key there raises KeyError, caught by the
-      // function's own outer except -> EntityNotFoundError) — replicated via
-      // the same throw-and-catch here rather than silently defaulting.
-      if (target["Armour Health"] === undefined || target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"] === undefined) {
-        throw new Error("missing required vehicle-like field");
-      }
-      const armourHp = target["Armour Health"];
-      const reload = target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"];
+      // Upstream (U68) defaults a missing Armour Health to "0" and a missing Reload to "" instead of failing the lookup.
+      const armourHp = target["Armour Health"] || "0";
+      const reload = target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"] ?? "";
       const main = target["Main Weapon (damage bonus)(max range, reach)(artillery range)"] ?? "";
       const mainDisableRaw = target["Main Gun Disable Chance"];
       const mainDisable = pct(mainDisableRaw);
@@ -202,7 +219,7 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
     }
 
     if (target.ObjectType === "Multitier_structures") {
-      return [target.ObjectType, target.Name, target.Health, target["Bmat cost"], target.RepairCost];
+      return [target.ObjectType, target.Name, target.Health, target["Bmat cost"], target.RepairCost ?? ""];
     }
 
     throw new Error(`unhandled ObjectType ${(target as { ObjectType: string }).ObjectType}`);

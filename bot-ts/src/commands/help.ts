@@ -1,9 +1,18 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
+import { defaultDataDir } from "../data/loader.js";
 import type { SlashCommand } from "../gateway/command.js";
 
 const THUMBNAIL_URL =
   "https://media.discordapp.net/attachments/884587111624368158/1077553561010982922/g839.png?width=570&height=498";
 const EMBED_COLOR = 0x992d22;
+
+// data/version.json ({"bot": "0.8.68", "game": "U68"}) is bumped with each game update; read per call so a data swap shows up.
+function versionLine(): string {
+  const v = JSON.parse(readFileSync(path.join(defaultDataDir(), "version.json"), "utf8")) as { bot: string; game: string };
+  return `${v.bot} (Up to date with foxhole ${v.game})`;
+}
 
 export const help: SlashCommand = {
   data: new SlashCommandBuilder().setName("help").setDescription("Provides you with this message! How neat is that?") as SlashCommandBuilder,
@@ -16,7 +25,7 @@ export const help: SlashCommand = {
       .setTimestamp()
       .setThumbnail(THUMBNAIL_URL)
       .addFields(
-        { name: "Version", value: "0.8.66 (Up to date with foxhole U66)", inline: false },
+        { name: "Version", value: versionLine(), inline: false },
         { name: "/help", value: "Provides you with this message! How neat is that?", inline: false },
         {
           name: "/statsheet [entity]",
