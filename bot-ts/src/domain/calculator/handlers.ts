@@ -53,7 +53,7 @@ export function buildCalculatorContext(data: DataSnapshot, fuzzy: FuzzyApi = def
 }
 
 function resolveWeaponName(ctx: CalculatorContext, weaponFuzzyName: string): string {
-  return ctx.weaponsDictionary.get(weaponFuzzyName) ?? ctx.fuzzy.fuzzyMatchWeaponName(weaponFuzzyName, ctx.weaponsDictionary);
+  return ctx.weaponsDictionary.get(weaponFuzzyName) ?? ctx.fuzzy.fuzzyMatchWeaponName(weaponFuzzyName, ctx.weaponsDictionary, ctx.data.weapons);
 }
 
 /** Direct-hit-or-fuzzy resolution shared by kill/dehusk/custom_kill against an
@@ -70,7 +70,7 @@ function resolveTargetName(
     const args = isLocationName(targetFuzzyName, ctx.locationNameIndex) ? { locationName: targetFuzzyName } : undefined;
     return { targetName: direct, args };
   }
-  const result = ctx.fuzzy.fuzzyMatchTargetName(targetFuzzyName, targetsDictionary, ctx.locationNameIndex, isDefaultDictionary);
+  const result = ctx.fuzzy.fuzzyMatchTargetName(targetFuzzyName, targetsDictionary, ctx.locationNameIndex, isDefaultDictionary, ctx.data.targets);
   return { targetName: result.canonical, args: result.tokens };
 }
 
@@ -179,11 +179,11 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
     const entity = ctx.fuzzy.fuzzyMatchAny(entityName, ctx.allDictionary, ctx.data.all);
 
     if (entity.type === "Weapons") {
-      const weapon = ctx.data.weapons[ctx.fuzzy.fuzzyMatchWeaponName(entityName, ctx.weaponsDictionary)]!;
+      const weapon = ctx.data.weapons[ctx.fuzzy.fuzzyMatchWeaponName(entityName, ctx.weaponsDictionary, ctx.data.weapons)]!;
       return [weapon.ObjectType, weapon.Name, weapon.Damage, weapon.DamageType];
     }
 
-    const target = ctx.data.targets[ctx.fuzzy.fuzzyMatchTargetName(entityName, ctx.targetsDictionary, ctx.locationNameIndex, true).canonical]!;
+    const target = ctx.data.targets[ctx.fuzzy.fuzzyMatchTargetName(entityName, ctx.targetsDictionary, ctx.locationNameIndex, true, ctx.data.targets).canonical]!;
 
     if (target.ObjectType === "Structures") {
       return [

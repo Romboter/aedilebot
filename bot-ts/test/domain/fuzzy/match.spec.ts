@@ -76,11 +76,16 @@ describe("domain/fuzzy/match", () => {
     expect(() => fuzzyMatchWeaponName("zzzznotarealthingatall999", weaponsDictionary)).toThrow(WeaponNotFoundError);
   });
 
-  it("sets tokens.locationName to the normalized query for a known town/relic name", () => {
-    // Python sets tokens["location_name"] = name AFTER name = utils.normalize(name)
-    // at the top of the function, so it's the normalized form, not the raw input.
-    const result = fuzzyMatchTargetName("finis", targetsDictionary, locationIndex, true);
-    expect(result.tokens.locationName).toBe(normalize("finis"));
+  it("sets tokens.locationName to the query as typed when it is already a known town/relic name", () => {
+    // Upstream's exact-match path checks the original (trimmed) name first and only falls back to the normalized form.
+    const result = fuzzyMatchTargetName("finis", targetsDictionary, locationIndex, true, snapshot.targets);
+    expect(result.tokens.locationName).toBe("finis");
+  });
+
+  it("an exact canonical name wins before alias normalization", () => {
+    // Normalizing "AF-e “Palaemon” (Light Submarine)" collides with other entries; the canonical name must win outright.
+    const name = "AF-e “Palaemon” (Light Submarine)";
+    expect(fuzzyMatchTargetName(name, targetsDictionary, locationIndex, true, snapshot.targets).canonical).toBe(name);
   });
 
   it("fuzzyMatchAny resolves a weapon and tags its type", () => {

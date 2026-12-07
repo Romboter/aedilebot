@@ -32,6 +32,24 @@ export interface TargetMatchResult {
   tokens: TargetMatchTokens;
 }
 
+/** Upstream's `_find_exact_name`: a name that is already a canonical entity name (checked before normalizing, and for
+ * non-default dictionaries only if it is one of that dictionary's entities) wins outright; otherwise an exact alias hit. */
+function findExactName(
+  rawName: string,
+  dictionary: Map<string, string>,
+  entities: Record<string, unknown> | undefined,
+  restrictToDictionary: boolean,
+): { exact: string | undefined; normalized: string; original: string } {
+  const original = rawName.trim();
+  if (entities !== undefined && Object.hasOwn(entities, original)) {
+    if (!restrictToDictionary || new Set(dictionary.values()).has(original)) {
+      return { exact: original, normalized: original, original };
+    }
+  }
+  const normalized = normalizeAlias(original);
+  return { exact: dictionary.get(normalized), normalized, original };
+}
+
 /** Single O(n) pass (plus a second O(n) pass only on a >100-score tie,
  * exactly like the Python original) over `targetsDictionary`. Not the O(n²)
  * autocomplete bug — that lived in bot.py's autocomplete callback re-calling
@@ -41,12 +59,18 @@ export function fuzzyMatchTargetName(
   targetsDictionary: Map<string, string>,
   locationNameIndex: Set<string>,
   isDefaultDictionary: boolean,
+  targetEntities?: Record<string, unknown>,
 ): TargetMatchResult {
-  const name = normalizeAlias(rawName);
-  // Exact alias hit: skip fuzzy scoring (upstream fast path).
-  const exact = targetsDictionary.get(name);
+  // Exact canonical-name or alias hit: skip fuzzy scoring (upstream fast path).
+  const { exact, normalized: name, original } = findExactName(rawName, targetsDictionary, targetEntities, !isDefaultDictionary);
   if (exact !== undefined) {
-    return { canonical: exact, tokens: isLocationName(name, locationNameIndex) ? { locationName: name } : {} };
+    const tokens: TargetMatchTokens = {};
+    if (isLocationName(original, locationNameIndex)) {
+      tokens.locationName = original;
+    } else if (name !== original && isLocationName(name, locationNameIndex)) {
+      tokens.locationName = name;
+    }
+    return { canonical: exact, tokens };
   }
   let maxScore = 0;
   let maxValue: string | undefined;
@@ -92,9 +116,12 @@ export function fuzzyMatchTargetName(
   return { canonical: maxValue, tokens };
 }
 
-export function fuzzyMatchWeaponName(rawName: string, weaponsDictionary: Map<string, string>): string {
-  const name = normalizeAlias(rawName);
-  const exact = weaponsDictionary.get(name);
+export function fuzzyMatchWeaponName(
+  rawName: string,
+  weaponsDictionary: Map<string, string>,
+  weaponEntities?: Record<string, unknown>,
+): string {
+  const { exact, normalized: name } = findExactName(rawName, weaponsDictionary, weaponEntities, false);
   if (exact !== undefined) {
     return exact;
   }
@@ -149,8 +176,7 @@ export function fuzzyMatchAny(
   allDictionary: Map<string, string>,
   allEntities: Record<string, Entity>,
 ): AnyMatchResult {
-  const name = normalizeAlias(rawName);
-  const exact = allDictionary.get(name);
+  const { exact, normalized: name } = findExactName(rawName, allDictionary, allEntities, false);
   if (exact !== undefined) {
     return { canonical: exact, type: allEntities[exact]!.ObjectType };
   }
