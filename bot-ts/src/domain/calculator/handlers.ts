@@ -191,9 +191,9 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
         target.Name,
         target.Health,
         target["Mitigation Type"],
-        target.RepairCost,
-        target.DecayStartHours,
-        target.DecayDurationHours,
+        target.RepairCost ?? "",
+        target.DecayStartHours ?? "",
+        target.DecayDurationHours ?? "",
       ];
     }
 
@@ -207,15 +207,9 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
       const minPen = pct(minPenRaw);
       const maxPenRaw = target["Max Base Penetration Chance"];
       const maxPen = pct(maxPenRaw);
-      // "Armour Health" and "Reload time..." are read without a guard in the
-      // Python original (a missing key there raises KeyError, caught by the
-      // function's own outer except -> EntityNotFoundError) — replicated via
-      // the same throw-and-catch here rather than silently defaulting.
-      if (target["Armour Health"] === undefined || target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"] === undefined) {
-        throw new Error("missing required vehicle-like field");
-      }
-      const armourHp = target["Armour Health"];
-      const reload = target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"];
+      // Upstream (U68) defaults a missing Armour Health to "0" and a missing Reload to "" instead of failing the lookup.
+      const armourHp = target["Armour Health"] || "0";
+      const reload = target["Reload time (pre-reload+reload) (magazine size) (artillery spread?)"] ?? "";
       const main = target["Main Weapon (damage bonus)(max range, reach)(artillery range)"] ?? "";
       const mainDisableRaw = target["Main Gun Disable Chance"];
       const mainDisable = pct(mainDisableRaw);
@@ -225,7 +219,7 @@ export function statsheetHandler(ctx: CalculatorContext, entityName: string): Ar
     }
 
     if (target.ObjectType === "Multitier_structures") {
-      return [target.ObjectType, target.Name, target.Health, target["Bmat cost"], target.RepairCost];
+      return [target.ObjectType, target.Name, target.Health, target["Bmat cost"], target.RepairCost ?? ""];
     }
 
     throw new Error(`unhandled ObjectType ${(target as { ObjectType: string }).ObjectType}`);

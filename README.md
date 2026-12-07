@@ -156,6 +156,7 @@ Configure the bot using the [`src/.env`](src/.env.sample) file:
 | `DEPLOYMENT_TOKEN` | Discord bot token for production  | Yes      |
 | `DEV_SERVER_TOKEN` | Discord bot token for development | Optional |
 | `https_proxy`      | HTTP proxy URL if needed          | Optional |
+| `MESSAGE_CONTENT_INTENT` | Use privileged message content intent. `True` if you want bot to answer without pinging  | Optional |
 
 ### Discord Bot Setup
 
@@ -246,7 +247,7 @@ The bot uses JSON databases for game data:
 - **[`data/Weapons.json`](data/Weapons.json)** - Weapon statistics and damage types
 - **[`data/Targets.json`](data/Targets.json)** - Vehicle and structure data
 - **[`data/Damage.json`](data/Damage.json)** - Damage type mitigation values
-- **[`data/Location_names.json`](data/Location_names.json)** - Town and relic names
+- **[`data/Locations.csv`](data/Locations.csv)** - Town and relic names
 
 ### Calculation Engine
 
@@ -267,7 +268,6 @@ fuzzywuzzy>=0.18.0      # Fuzzy string matching
 python-levenshtein>=0.12.0  # String distance calculations
 python-dotenv>=0.19.0   # Environment variable management
 dnspython>=1.16.0       # DNS resolution
-PyNaCl>=1.4.0          # Voice support (optional)
 async-timeout>=3.0.1    # Async operation timeouts
 ```
 

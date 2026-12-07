@@ -62,7 +62,7 @@ export function normalize(text: string): string {
 // Other words such as "crossroads"/"downs"/"barracks" still lose their "s".
 const INFLECT_INVARIANT_NOUNS = new Set([
   "gallows", "headquarters", "class", "fortress", "mass",
-  "ornitierclass", "pass", "sess",
+  "ornitierclass", "pass", "sess", "abyss",
 ]);
 
 export function singularize(word: string): string {
