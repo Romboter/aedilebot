@@ -14,7 +14,7 @@
 | Signal | First investigation | Do not do |
 |---|---|---|
 | Missing Discord slash commands | Bot identity, TEST_GUILD_ID, command sync log, app installation | Blindly sync production globally |
-| No free-text replies | Node intents: [] by design | Enable privileged intents without policy |
+| No free-text replies | Node requests no message intents by design | Enable privileged intents without policy |
 | Admin command denied | ADMIN_USER_IDS, ADMIN_GUILD_ID, Discord command visibility | Grant all guild admins global control |
 | Wrong damage result after data edit | Git diff, data snapshot, previous answers and source provenance | Auto-apply raw live map diff |
 | Error after hot-swap | PluginHost audit/error log, prior API version, disk snapshot | Delete dist-hotswap while live |
