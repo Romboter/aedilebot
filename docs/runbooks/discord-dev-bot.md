@@ -31,7 +31,7 @@
 
 ## Critical behavior
 
-The current Node client requests intents: []. Slash commands function, but ordinary free-text messageCreate parsing does **not** work. Do not “fix” this by silently toggling privileged Message Content; choose an explicit UX and permissions policy under issue #23. TEST_GUILD_ID scopes command registration; without it the code performs global registration, which is **not** suitable for experimenting with the production app.
+The current Node client requests only the non-privileged Guilds intent. Slash commands function, but ordinary free-text messageCreate parsing does **not** work. Do not “fix” this by silently toggling privileged Message Content; choose an explicit UX and permissions policy under issue #23. TEST_GUILD_ID scopes command registration; without it the code performs global registration, which is **not** suitable for experimenting with the production app.
 
 The /admin_swap command is denied unless ADMIN_USER_IDS and ADMIN_GUILD_ID are both configured. Even when configured, Discord integration permissions may need explicit enabling; real click-through is outstanding issue #12.
 

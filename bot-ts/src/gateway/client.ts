@@ -2,9 +2,10 @@
 // on_ready (sync commands), interactionCreate (slash commands +
 // autocomplete), and messageCreate (free-text parsing).
 //
-// Intents: none by default. Slash commands and autocomplete are delivered
+// Intents: Guilds only by default (not privileged), so the guild cache holds
+// real names for the startup log. Slash commands and autocomplete are delivered
 // regardless of intents. messageContent=true (MESSAGE_CONTENT=true in env)
-// adds Guilds/GuildMessages/MessageContent so the free-text chat listener
+// adds GuildMessages/MessageContent so the free-text chat listener
 // works; MessageContent is privileged, so the app must also have it enabled
 // in the Developer Portal (Discord has not granted it to the public bot).
 import { Client, Events, GatewayIntentBits } from "discord.js";
@@ -17,7 +18,7 @@ import { createMessageListener } from "./messageListener.js";
 export function createClient(messageContent = false): Client {
   const intents = messageContent
     ? [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
-    : [];
+    : [GatewayIntentBits.Guilds];
   return new Client({ intents });
 }
 
