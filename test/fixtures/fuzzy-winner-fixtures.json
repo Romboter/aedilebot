@@ -1,63 +1,63 @@
 [
   {
     "kind": "target",
-    "query": "mery",
-    "source_name": "Mercy",
-    "canonical": "Mercy"
+    "query": "mergo-4 “myrmidn” tail",
+    "source_name": "Mergo-4 “Myrmidon” Tail",
+    "canonical": "Mergo-4 “Myrmidon” Tail"
   },
   {
     "kind": "target",
-    "query": "dae 1o-3 “olybolos” (emplaced)",
+    "query": "dae 1o-3 “polybolos”(emplaced)",
     "source_name": "DAE 1o-3 “Polybolos” (Emplaced)",
     "canonical": "DAE 1o-3 “Polybolos” (Emplaced)"
   },
   {
     "kind": "target",
-    "query": "riflle garrison (t2)",
+    "query": "rifl egarrison (t2)",
     "source_name": "Rifle Garrison (T2)",
     "canonical": "Rifle Garrison (T2)"
   },
   {
     "kind": "target",
-    "query": "aircraft maintenacne factory",
+    "query": "aircraft mainteenance factory",
     "source_name": "Aircraft Maintenance Factory",
     "canonical": "Factory"
   },
   {
     "kind": "target",
-    "query": "bms - linernner (material container car)",
+    "query": "bms - linerunner (mateiral container car)",
     "source_name": "BMS - Linerunner (Material Container Car)",
     "canonical": "BMS - Linerunner (Material Container Car)"
   },
   {
     "kind": "target",
-    "query": "battl tank destoyer hasta",
+    "query": "battle tank destyoer hasta",
     "source_name": "Battle Tank Destoyer Hasta",
     "canonical": "Battle Tank Destoyer Hasta"
   },
   {
     "kind": "target",
-    "query": "o’brien v.110 ac)",
-    "source_name": "O’Brien v.110 (AC)",
-    "canonical": "O’Brien v.110 (AC)"
+    "query": "pieline (overhead)",
+    "source_name": "Pipeline (Overhead)",
+    "canonical": "Pipeline (Overhead)"
   },
   {
     "kind": "target",
-    "query": "artlilery garrison (t1)",
+    "query": "artiillery garrison (t1)",
     "source_name": "Artillery Garrison (T1)",
     "canonical": "Artillery Garrison (T1)"
   },
   {
     "kind": "target",
-    "query": "uv-5c “odysssey”",
-    "source_name": "UV-5c “Odyssey”",
-    "canonical": "UV-5c “Odyssey”"
+    "query": "underground fortresss parts",
+    "source_name": "Underground Fortress Parts",
+    "canonical": "Underground Fortress Parts"
   },
   {
     "kind": "target",
-    "query": "field modifcation center",
-    "source_name": "Field Modification Center",
-    "canonical": "Field Modification Center"
+    "query": "fire suppresion room (t2)",
+    "source_name": "Fire Suppression Room (T2)",
+    "canonical": "Fire Suppression Room (T2)"
   },
   {
     "kind": "target",
@@ -73,9 +73,9 @@
   },
   {
     "kind": "target",
-    "query": "stationary harveester (coal)",
-    "source_name": "Stationary Harvester (Coal)",
-    "canonical": "Stationary Harvester (Coal)"
+    "query": "storage bbox",
+    "source_name": "Storage Box",
+    "canonical": "Storage Box"
   },
   {
     "kind": "target",
@@ -91,85 +91,85 @@
   },
   {
     "kind": "target",
-    "query": "h-100 “pelekys” (ltd)",
-    "source_name": "H-10 “Pelekys” (LTD)",
-    "canonical": "H-10 “Pelekys” (LTD)"
+    "query": "ha-1 “sagariis”",
+    "source_name": "HA-1 “Sagaris”",
+    "canonical": "HA-1 “Sagaris”"
   },
   {
     "kind": "target",
-    "query": "balfour rampart 68mm (hvcf)",
+    "query": "baflour rampart 68mm (hvfc)",
     "source_name": "Balfour Rampart 68mm (HVFC)",
     "canonical": "Balfour Rampart 68mm (HVFC)"
   },
   {
     "kind": "target",
-    "query": "silverhand  lordscar mk. x",
+    "query": "silverhand lordscar mk.  x",
     "source_name": "Silverhand Lordscar Mk. X",
     "canonical": "Silverhand Lordscar Mk. X"
   },
   {
     "kind": "target",
-    "query": "artillery garrison (t1) breachhed husk",
+    "query": "artillery garrison (t1) breaced husk",
     "source_name": "Artillery Garrison (T1) Breached Husk",
     "canonical": "Artillery Garrison (T1)"
   },
   {
     "kind": "target",
-    "query": "bunker ramp t3)",
-    "source_name": "Bunker Ramp (T3)",
-    "canonical": "Bunker Ramp (T3)"
+    "query": "bunker square(t1)",
+    "source_name": "Bunker Square (T1)",
+    "canonical": "Bunker Square (T1)"
   },
   {
     "kind": "target",
-    "query": "forward base (husk) (t)",
-    "source_name": "Forward Base (Husk) (T1)",
-    "canonical": "Forward Base (T1)"
+    "query": "g40 “sagittarrii” (fmg)",
+    "source_name": "G40 “Sagittarii” (FMG)",
+    "canonical": "G40 “Sagittarii” (FMG)"
   },
   {
     "kind": "target",
-    "query": "arillery garrison (t2) breached husk",
+    "query": "artillery garrison (t2) breachde husk",
     "source_name": "Artillery Garrison (T2) Breached Husk",
-    "canonical": "Artillery Garrison (T2) Breached Husk"
+    "canonical": "Artillery Garrison (T2)"
   },
   {
     "kind": "target",
-    "query": "rifle garrison (t2) desroyed husk",
+    "query": "rifle garrion (t2) destroyed husk",
     "source_name": "Rifle Garrison (T2) Destroyed Husk",
-    "canonical": "Rifle Garrison (T2)"
+    "canonical": "Rifle Garrison (T2) Destroyed Husk"
   },
   {
     "kind": "target",
-    "query": "aircraft maintenancef actory husk",
+    "query": "aircrraft maintenance factory husk",
     "source_name": "Aircraft Maintenance Factory Husk",
-    "canonical": "Aircraft Maintenance Factory Husk"
+    "canonical": "Factory"
   },
   {
     "kind": "target",
-    "query": "flood mk. ix stani",
-    "source_name": "Flood Mk. IX Stain",
-    "canonical": "Battle Tank Flood"
+    "query": "founation (not concrete) (all sizes)",
+    "source_name": "Foundation (NOT concrete) (all sizes)",
+    "canonical": "Foundation (NOT concrete) (all sizes)"
   },
   {
     "kind": "target",
-    "query": "aircarft depot",
+    "query": "aircrfat depot",
     "source_name": "Aircraft Depot",
     "canonical": "Aircraft Depot"
   },
   {
     "kind": "target",
-    "query": "coonial",
-    "source_name": "Colonial",
-    "canonical": "Colonial"
+    "query": "component mien",
+    "source_name": "Component Mine",
+    "canonical": "Component Mine"
   },
   {
     "kind": "target",
-    "query": "liquid trransfer station husk",
-    "source_name": "Liquid Transfer Station Husk",
-    "canonical": "Liquid Transfer Station Husk"
+    "query": "luminary mk. ii harbinger tail",
+    "source_name": "Luminary Mk. II Harbinger Tail",
+    "canonical": "Luminary Mk. II Harbinger Tail"
   },
   {
     "kind": "target",
-    "query": "sharkey-devit birdeater mk. i",
+    "query": "sharkey-devitt birdeater mk.i",
     "source_name": "Sharkey-Devitt Birdeater Mk. I",
     "canonical": "Sharkey-Devitt Birdeater Mk. I"
   },
@@ -181,182 +181,182 @@
   },
   {
     "kind": "target",
-    "query": "bunker corner (3t) destroyed husk",
-    "source_name": "Bunker Corner (T3) Destroyed Husk",
-    "canonical": "Bunker Corner (T1) Destroyed Husk"
+    "query": "bunker hearth (1t)",
+    "source_name": "Bunker Hearth (T1)",
+    "canonical": "Bunker Hearth (T1)"
   },
   {
     "kind": "target",
-    "query": "machine gun garrison (t2) destroyed usk",
-    "source_name": "Machine Gun Garrison (T2) Destroyed Husk",
-    "canonical": "Machine Gun Garrison (T2)"
+    "query": "machine gn pillbox",
+    "source_name": "Machine Gun Pillbox",
+    "canonical": "Machine Gun Pillbox"
   },
   {
     "kind": "target",
-    "query": "devitt-cane mk. iv (mortar light tank)",
-    "source_name": "Devitt-Caine Mk. IV (Mortar Light Tank)",
-    "canonical": "Devitt-Caine Mk. IV (Mortar Light Tank)"
+    "query": "double rbidge",
+    "source_name": "Double Bridge",
+    "canonical": "Double Bridge"
   },
   {
     "kind": "target",
-    "query": "bunker base (t)",
-    "source_name": "Bunker Base (T1)",
-    "canonical": "Bunker Base (T3)"
+    "query": "bunkerr base (t2)",
+    "source_name": "Bunker Base (T2)",
+    "canonical": "Bunker Base (T2)"
   },
   {
     "kind": "target",
-    "query": "duncan's ccoin (atr field gun)",
+    "query": "duncan's coin ((atr field gun)",
     "source_name": "Duncan's Coin (ATR Field Gun)",
     "canonical": "Duncan's Coin (ATR Field Gun)"
   },
   {
     "kind": "target",
-    "query": "power sttation",
+    "query": "power statin",
     "source_name": "Power Station",
     "canonical": "Power Station"
   },
   {
     "kind": "target",
-    "query": "battle tanklance",
+    "query": "batte tank lance",
     "source_name": "Battle Tank Lance",
     "canonical": "Battle Tank Lance"
   },
   {
     "kind": "target",
-    "query": "artillery garrion (t2) destroyed husk",
+    "query": "artillrey garrison (t2) destroyed husk",
     "source_name": "Artillery Garrison (T2) Destroyed Husk",
     "canonical": "Artillery Garrison (T2) Destroyed Husk"
   },
   {
     "kind": "target",
-    "query": "artillrey garrison (t1) destroyed husk",
+    "query": "artillery agrrison (t1) destroyed husk",
     "source_name": "Artillery Garrison (T1) Destroyed Husk",
     "canonical": "Artillery Garrison (T1) Destroyed Husk"
   },
   {
     "kind": "target",
-    "query": "faciltiycatwalkstairs",
+    "query": "facilityactwalkstairs",
     "source_name": "FacilityCatwalkStairs",
     "canonical": "FacilityCatwalkStairs"
   },
   {
     "kind": "weapon",
-    "query": "duncan's coin (tar field gun) ammo (+25% hv)",
+    "query": "duncan's coin (atr field gun) amom (+25% hv)",
     "source_name": "Duncan's Coin (ATR Field Gun) ammo (+25% HV)",
     "canonical": "Duncan's Coin (ATR Field Gun) ammo (+25% HV)"
   },
   {
     "kind": "weapon",
-    "query": "malone mk.2 ammo( -36% lv)",
+    "query": "malone  mk.2 ammo (-36% lv)",
     "source_name": "Malone MK.2 ammo (-36% LV)",
     "canonical": "Malone MK.2 ammo (-36% LV)"
   },
   {
     "kind": "weapon",
-    "query": "flood veilcleeave mk. x ogre rocket",
+    "query": "flood veilcleave mk x ogre rocket",
     "source_name": "Flood Veilcleave Mk. X Ogre Rocket",
     "canonical": "Flood Veilcleave Mk. X Ogre Rocket"
   },
   {
     "kind": "weapon",
-    "query": "cloud toot rocket",
+    "query": "cloudt ooth rocket",
     "source_name": "Cloud Tooth Rocket",
     "canonical": "Cloud Tooth Rocket"
   },
   {
     "kind": "weapon",
-    "query": "rifleg arrison ammo",
+    "query": "rifle garrisn ammo",
     "source_name": "Rifle Garrison ammo",
     "canonical": "Rifle Garrison ammo"
   },
   {
     "kind": "weapon",
-    "query": "assaultriflesinglehotammo",
+    "query": "assaultriflesingleshhotammo",
     "source_name": "AssaultRifleSingleShotAmmo",
     "canonical": "AssaultRifleSingleShotAmmo"
   },
   {
     "kind": "weapon",
-    "query": "dae 2a-1 “ruptura” amo (+35% hv)",
+    "query": "dae 2a-1 “ruptura” ammo (+35% h)",
     "source_name": "DAE 2a-1 “Ruptura” ammo (+35% HV)",
     "canonical": "DAE 2a-1 “Ruptura” ammo (+35% HV)"
   },
   {
     "kind": "weapon",
-    "query": "howitzer garrrison shell",
+    "query": "howitzer garrisons hell",
     "source_name": "Howitzer Garrison Shell",
     "canonical": "Howitzer Garrison Shell"
   },
   {
     "kind": "weapon",
-    "query": "tulka i1.9 white raven 20mm (+25%h v)",
+    "query": "tulkaa i1.9 white raven 20mm (+25% hv)",
     "source_name": "Tulka I1.9 White Raven 20mm (+25% HV)",
     "canonical": "Tulka I1.9 White Raven 20mm (+25% HV)"
   },
   {
     "kind": "weapon",
-    "query": "dae 1b-2 “serra” ammo  (+20% hv)",
+    "query": "dae 1b-2 “serra” ammo (+20% h)",
     "source_name": "DAE 1b-2 “Serra” ammo (+20% HV)",
     "canonical": "DAE 1b-2 “Serra” ammo (+20% HV)"
   },
   {
     "kind": "weapon",
-    "query": "boolt of zeus",
+    "query": "bolt of zeeus",
     "source_name": "Bolt of Zeus",
     "canonical": "Bolt of Zeus"
   },
   {
     "kind": "weapon",
-    "query": "anti-tank rifle pillbox amo",
+    "query": "anti-tank rife pillbox ammo",
     "source_name": "Anti-Tank Rifle Pillbox Ammo",
     "canonical": "Anti-Tank Rifle Pillbox Ammo"
   },
   {
     "kind": "weapon",
-    "query": "arc/rppg",
+    "query": "arc/pg",
     "source_name": "ARC/RPG",
     "canonical": "ARC/RPG"
   },
   {
     "kind": "weapon",
-    "query": "rinnspeir reeward kappa",
+    "query": "rinnspeir reefwadr kappa",
     "source_name": "Rinnspeir Reefward Kappa",
     "canonical": "Model-8 “Kappa”"
   },
   {
     "kind": "weapon",
-    "query": "94.5m",
+    "query": "94.5mmm",
     "source_name": "94.5mm",
     "canonical": "94.5mm"
   },
   {
     "kind": "weapon",
-    "query": "mark ii raidbreaekr",
+    "query": "mark iir aidbreaker",
     "source_name": "Mark II Raidbreaker",
     "canonical": "Mark II Raidbreaker"
   },
   {
     "kind": "weapon",
-    "query": "30mmm",
+    "query": "3m0m",
     "source_name": "30mm",
     "canonical": "30mm"
   },
   {
     "kind": "weapon",
-    "query": "hodair torpedo",
+    "query": "hodri torpedo",
     "source_name": "Hodari Torpedo",
     "canonical": "Moray Torpedo"
   },
   {
     "kind": "weapon",
-    "query": "flame bcakpack ammo",
+    "query": "flame backpcak ammo",
     "source_name": "Flame Backpack Ammo",
     "canonical": "Flame Ammo"
   },
   {
     "kind": "weapon",
-    "query": "t2 isggarrison shell",
+    "query": "t2  isg garrison shell",
     "source_name": "T2 ISG Garrison Shell",
-    "canonical": "T2 ATG Shell"
+    "canonical": "T2 ISG Garrison Shell"
   }
 ]
