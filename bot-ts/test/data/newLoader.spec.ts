@@ -12,6 +12,9 @@ const generated = loadNewSnapshot(defaultDataDir());
 // Targets and weapons added by upstream's U67/U68 sheet updates that the generated layout (extracted from the U66 game files) does not
 // have yet; they disappear from this list when the extractor is re-run on the current game build.
 const NOT_YET_EXTRACTED = new Set([
+  // Post-U68 upstream sheet: bridge types split, Fire Pit (T1) and pipeline entries.
+  "Long Bridge", "Two Tier Bridge", "Double Bridge", "Concrete Bridge", "Train Bridge (Long)", "Train Bridge (Short)", "Fire Pit (T1)",
+  "Pipeline (FacilityPipe)", "Pipeline (Underground)", "Pipeline (Overhead)", "Pipeline Valve", "Pipeline (Transfer Point)",
   "Tümmler by VAC (Liquid Ship)", "Tulka S2 Wyvern", "Daimon eO-1 “Siren”", "Lance-50 “Lampades” (AA BT)",
   "Flood Veilcleave Mk. X (AA BT)", "BMS - Stone Camel", "Type F - “Abyss Trawler” (Sonar Boat)",
   "Rinnspeir Reefward Patrol Boat (Sonar Boat)", "Kb-12 “Oracle” (Intel Bike)", "Faden & Co. Augur Relay Bike (Intel Bike)",
@@ -63,8 +66,8 @@ describe("generated data layout parity", () => {
     expect(Object.fromEntries(Object.entries(diffs).map(([f, d]) => [f, d.length]))).toEqual({
       // The sheet is now U68 and the extraction is U66, so most remaining differences are patch drift (docs/data-parity-scope.md);
       // plus native-class armour types corrected from the wiki structures table (the game files do not hold these values).
-      "Armour Health": 1, "Disable Level": 1, Health: 7, DecayStartHours: 4, DecayDurationHours: 4, RepairCost: 7,
-      "Mitigation Type": 10, "weapon Damage": 1,
+      "Armour Health": 1, Health: 7, DecayStartHours: 8, DecayDurationHours: 5, RepairCost: 6,
+      "Mitigation Type": 6, "weapon Damage": 1,
     });
   });
 
