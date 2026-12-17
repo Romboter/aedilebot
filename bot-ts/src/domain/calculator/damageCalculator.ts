@@ -286,7 +286,25 @@ export class DamageCalculator {
     return retStr;
   }
 
+  /** Port of multitier_custom_kill_calculator: weapon1's damage and the leftover health differ per tier, so each tier is worked on its own. */
+  private multitierCustomKillCalculator(): string {
+    const tiers = ["Tier1GarrisonHouse", "Tier2GarrisonHouse", "Tier3GarrisonHouse"];
+    const remaining = tiers.map((m) => this.health! - this.weapon1Hits! * this.calculateDamage(m));
+    this.weapon = this.data.weapons[this.weaponName2!]!;
+    this.damageValue = parseFloat(this.weapon.Damage);
+    this.damageType = this.data.damages[this.weapon.DamageType]!;
+    const hits = tiers.map((m, i) => (remaining[i]! > 0 ? calculateHitsToReachHealth(remaining[i]!, this.calculateDamage(m)) : 0));
+    return `${hits[0]} (Tier 1) ${hits[1]} (Tier 2) ${hits[2]} (Tier 3)`;
+  }
+
   getCustomKillCalculation(): string {
+    if (this.targetType === "Multitier_structures") {
+      const hitsToKill = this.multitierCustomKillCalculator();
+      return (
+        `It takes ${hitsToKill} ${this.weaponName2}${volleyNote(this.weapon, hitsToKill)} to kill a ${this.displayName()} after ` +
+        `${this.weapon1Hits} ${this.weaponName} hits.`
+      );
+    }
     const remainingHealth = this.health! - this.weapon1Hits! * this.calculateDamage();
     if (remainingHealth <= 0) {
       return this.getKillCalculation();

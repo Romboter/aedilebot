@@ -68,3 +68,11 @@ function run(ctx: CalculatorContext, fixture: CalculatorFixture): unknown {
       throw new Error(`unknown operation ${fixture.operation as string}`);
   }
 }
+
+describe("custom_kill on multitier structures", () => {
+  it("gives one result per tier", () => {
+    const ctx = buildCalculatorContext(loadDataSnapshot(defaultDataDir()));
+    const out = customKillHandler(ctx, "hydra whisper", 3, "mammon", "safehouse");
+    expect(out).toMatch(/^It takes \d+ \(Tier 1\) \d+ \(Tier 2\) \d+ \(Tier 3\) .+ to kill a Safe House after 3 .+ hits\.$/);
+  });
+});
