@@ -1430,7 +1430,7 @@
     },
     "A0E-9 Rocket Platform Husk": {
         "ObjectType": "Structures",
-        "Dev Name": "RocketSite",
+        "Dev Name": "RocketSiteDestroyed",
         "Name": "A0E-9 Rocket Platform Husk",
         "Additional Names": "nuke site husk;nuke platform husk;",
         "Mitigation Type": "Tier3Structure"
@@ -1560,14 +1560,14 @@
     },
     "Dry Dock": {
         "ObjectType": "Structures",
-        "Dev Name": "Shipyard",
+        "Dev Name": "FacilityVehicleFactory3",
         "Name": "Dry Dock",
         "Additional Names": "drydock",
         "Mitigation Type": "Tier3Structure"
     },
     "Dry Dock Husk": {
         "ObjectType": "Structures",
-        "Dev Name": "Shipyard",
+        "Dev Name": "FacilityVehicleFactory3Destroyed",
         "Name": "Dry Dock Husk",
         "Additional Names": "drydock husk",
         "Mitigation Type": "Tier3Structure"
@@ -1615,7 +1615,7 @@
     },
     "Infantry Support Gun Pillbox (ISG Pill)": {
         "ObjectType": "Structures",
-        "Dev Name": "ATPillbox",
+        "Dev Name": "ISGPillbox",
         "Name": "Infantry Support Gun Pillbox (ISG Pill)",
         "Additional Names": "isg pillbox;isg pill"
     },
@@ -1759,7 +1759,7 @@
     },
     "Metalworks Factory Husk": {
         "ObjectType": "Structures",
-        "Dev Name": "FacilityRefinery2",
+        "Dev Name": "FacilityRefinery2Destroyed",
         "Name": "Metalworks Factory Husk"
     },
     "Light Vehicle Assembly Station": {
@@ -1782,7 +1782,7 @@
     },
     "Heavy Assembly Station Husk": {
         "ObjectType": "Structures",
-        "Dev Name": "FacilityVehicleFactory2",
+        "Dev Name": "FacilityVehicleFactory2Destroyed",
         "Name": "Heavy Assembly Station Husk",
         "Additional Names": "bt pad husk;sht pad husk;large assembly station husk;large pad husk"
     },

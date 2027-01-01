@@ -66,7 +66,7 @@ describe("generated data layout parity", () => {
     expect(Object.fromEntries(Object.entries(diffs).map(([f, d]) => [f, d.length]))).toEqual({
       // The sheet is now U68 and the extraction is U66, so most remaining differences are patch drift (docs/data-parity-scope.md);
       // plus native-class armour types corrected from the wiki structures table (the game files do not hold these values).
-      "Armour Health": 1, Health: 7, DecayStartHours: 8, DecayDurationHours: 5, RepairCost: 6,
+      "Armour Health": 1, Health: 1, DecayStartHours: 5, DecayDurationHours: 2, RepairCost: 2,
       "Mitigation Type": 6, "weapon Damage": 1,
     });
   });
